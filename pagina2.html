@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz cumpleaños ❤️</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --accent: #ff4d6d;
+      --card-bg: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.08);
+      --text: #fff;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    header{
+      width:100%;
+      max-width:960px;
+      text-align:center;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:18px 0 6px;
+      font-size:2.2rem;
+      letter-spacing:0.4px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    p.lead{
+      margin:0 0 14px;
+      opacity:0.95;
+    }
+
+    .card{
+      width:100%;
+      max-width:960px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius:16px;
+      padding:18px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.15);
+      backdrop-filter: blur(6px);
+    }
+
+    .controls{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-bottom:12px;
+    }
+    .btn{
+      background:var(--accent);
+      border:none;
+      color:white;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.18);
+    }
+
+    /* Galería */
+    .gallery{
+      display:grid;
+      gap:8px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      margin-top:12px;
+    }
+    .gallery img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:10px;
+      cursor:pointer;
+      display:block;
+      transition: transform .25s ease, box-shadow .25s ease;
+      box-shadow:0 6px 18px rgba(0,0,0,0.18);
+    }
+    .gallery img:hover{ transform: translateY(-6px); }
+
+    /* Modal (lightbox) para fotos y para sorpresa */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.6);
+      z-index:1000;
+      padding:20px;
+    }
+    .overlay.active{ display:flex; }
+    .overlay .modal{
+      max-width:900px;
+      width:100%;
+      background:var(--glass);
+      border-radius:12px;
+      padding:14px;
+      text-align:center;
+      color:var(--text);
+    }
+    .overlay img{ max-width:100%; height:auto; border-radius:8px; display:block; margin:0 auto; }
+    .close{
+      margin-top:12px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    /* Typewriter */
+    .typewriter{
+      font-size:1.05rem;
+      margin:8px 0 0;
+      min-height:48px;
+    }
+
+    /* Confetti simple */
+    .confetti-piece{
+      position:fixed;
+      width:10px;
+      height:14px;
+      pointer-events:none;
+      z-index:2000;
+      opacity:0.95;
+      transform-origin:center;
+      animation: fall 2.8s linear forwards;
+      border-radius:2px;
+    }
+    @keyframes fall{
+      to { transform: translateY(120vh) rotate(720deg); opacity:0.9; }
+    }
+
+    /* Responsive */
+    @media (max-width:520px){
+      h1{ font-size:1.6rem; }
+      .gallery img{ height:110px; }
+    }
+
+    footer{ margin-top:14px; opacity:0.9; font-size:0.9rem; text-align:center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Para mi fisio ❤️</h1>
+    <p class="lead">Para la cumpleañera más hermosa. — <strong>MI NIÑA HERMOSA</strong></p>
+  </header>
+
+  <main class="card" role="main" aria-labelledby="titulo">
+    <!-- Controles -->
+    <div class="controls" role="toolbar" aria-label="controles principales">
+      <button class="btn" id="playBtn" onclick="toggleMusic()">▶️ Reproducir música</button>
+      <button class="btn secondary" id="sorpresaBtn" onclick="mostrarSorpresa()">🎁</button>
+      <a class="btn secondary" 
+   href="https://drive.google.com/uc?export=download&id=1NjOJnhBIusTfd-0qt5mFZg1cfI4aG-yA" 
+   download="CartaDeAmor.pdf">
+📄 Descargar carta
+</a>
+      <button class="btn secondary" onclick="sharePage()">🔗 Compartir</button>
+    </div>
+
+    <!-- Texto typewriter -->
+    <div style="text-align:center">
+      <div id="typewriter" class="typewriter" aria-live="polite"></div>
+    </div>
+
+    <!-- Galería de fotos -->
+    <div style="margin-top:14px; text-align:center;">
+      <h3 style="margin:0 0 8px;">La niña más hermosa</h3>
+      <div class="gallery" id="gallery">
+        <img src="imagenes/1.jpg" alt="Foto 1" data-caption="HERMOSOTA 🥰">
+        <img src="imagenes/2.jpg" alt="Foto 2" data-caption="Que tierna mi bebe 🥺">
+        <img src="imagenes/4.jpg" alt="Foto 3" data-caption="Mi futura novia 😍">
+        <img src="imagenes/5.jpg" alt="Foto 4" data-caption="Siempre tú ❤️">
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <small>Hecho con ❤️ — abre en tu teléfono o compu para verlo mejor.</small>
+  </footer>
+
+  <!-- Modal / overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="overlayContent">
+      <div id="overlayInner"></div>
+      <button class="close" onclick="cerrarOverlay()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Música -->
+  <audio id="bgMusic" src="music/amor_de_cine.mp3" preload="auto" loop></audio>
+
+  <script>
+    /* ---------- Typewriter ---------- */
+    const mensajes = [
+      "Cada día contigo es mi mejor día.",
+      "Gracias por tu cariño, tus risas y por ser tú.",
+      "Gracias por hacerme parte de este día tan especial"
+    ];
+
+    function typeWriter(element, text, idx, delay = 30){
+      if(idx <= text.length){
+        element.textContent = text.slice(0, idx);
+        setTimeout(() => typeWriter(element, text, idx + 1, delay), delay);
+      }
+    }
+
+    (function cicloTypewriter(){
+      const el = document.getElementById('typewriter');
+      let i = 0;
+      function next(){
+        el.textContent = '';
+        typeWriter(el, mensajes[i], 0, 28);
+        i = (i + 1) % mensajes.length;
+        setTimeout(next, 4500);
+      }
+      next();
+    })();
+
+    /* ---------- Galería -> abrir modal ---------- */
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        abrirImagen(img.src, img.dataset.caption || '');
+      });
+    });
+
+    function abrirImagen(src, caption){
+      const inner = document.getElementById('overlayInner');
+      inner.innerHTML = `<img src="${src}" alt=""><p style="margin-top:8px;">${caption}</p>`;
+      abrirOverlay();
+    }
+
+    function abrirOverlay(){
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden','false');
+    }
+    function cerrarOverlay(){
+      const overlay = document.getElementById('overlay');
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden','true');
+    }
+    document.getElementById('overlay').addEventListener('click', (e) => {
+      if(e.target.id === 'overlay') cerrarOverlay();
+    });
+
+    /* ---------- Música ---------- */
+    const music = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+
+    function toggleMusic(){
+      if(music.paused){
+        music.play().catch(() => {
+          alert('Toca el botón nuevamente para reproducir la música.');
+        });
+        playBtn.textContent = '⏸️ Pausar música';
+      } else {
+        music.pause();
+        playBtn.textContent = '▶️ Reproducir música';
+      }
+    }
+
+    /* ---------- Sorpresa (modal + confetti) ---------- */
+    function mostrarSorpresa(){
+      const inner = document.getElementById('overlayInner');
+      inner.innerHTML = `
+        <h2>Para ti, mi bella fisio 💖</h2>
+        <p style="white-space:pre-line;margin-top:8px;">
+ Mi niña hermosa, mi fisio, mi jenni
+ cada latido me recuerda tu nombre.
+ Eres mi calma y lo mejor que me ha pasado.
+ Mi corazon te pertenece y creeme que cuidare tu precioso corazon.
+        </p>
+      `;
+      abrirOverlay();
+      lanzarConfetti(50);
+    }
+
+    /* ---------- Confetti ---------- */
+    function lanzarConfetti(cantidad = 40){
+      const colores = ['#ff5d7b','#ffd166','#6ce4b6','#9ad0ff','#d49bff'];
+      for(let i=0;i<cantidad;i++){
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random()*100 + 'vw';
+        piece.style.top = (-10 - Math.random()*20) + 'vh';
+        piece.style.background = colores[Math.floor(Math.random()*colores.length)];
+        piece.style.transform = `rotate(${Math.random()*360}deg)`;
+        piece.style.opacity = 0.95 + Math.random()*0.05;
+        document.body.appendChild(piece);
+        piece.style.animationDuration = (2 + Math.random()*2) + 's';
+        piece.style.animationDelay = (Math.random()*0.2) + 's';
+        setTimeout(()=> piece.remove(), 4000);
+      }
+    }
+
+    /* ---------- Compartir ---------- */
+    function sharePage(){
+      if(navigator.share){
+        navigator.share({
+          title: 'Un detalle para ti',
+          text: 'Abre esta página ♥',
+          url: location.href
+        }).catch(()=>{});
+      } else {
+        navigator.clipboard?.writeText(location.href).then(() => {
+          alert('Enlace copiado al portapapeles. Pégalo en tu chat ✨');
+        }).catch(()=> {
+          prompt('Copia este enlace:', location.href);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>
